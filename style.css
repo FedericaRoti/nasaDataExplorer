@@ -1,0 +1,300 @@
+:root {
+  --primary-dark: rgb(9, 13, 90);
+  --primary: rgb(43, 48, 150);
+  --bg-page: #f3f4f6;
+  --card-bg: #ffffff;
+  --text-main: #111827;
+  --text-muted: #4b5563;
+}
+
+/* RESET BASE */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* niente scroll laterale */
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+}
+
+/* HEADER */
+
+header {
+  background-color: var(--primary-dark);
+  color: white;
+  padding: 1.2rem 2.5rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+}
+
+/* MAIN LAYOUT */
+
+main {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 2rem 2rem 3rem;
+}
+
+/* SEZIONE ASTRONOMY PICTURE */
+
+.astronomy-picture {
+  background-color: var(--card-bg);
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  margin-bottom: 3rem;
+}
+
+.astronomy-picture h2 {
+  margin: 0 0 1.4rem;
+  font-size: 1.5rem;
+  color: var(--primary-dark);
+}
+
+/* article con immagine grande + testo */
+
+#main-picture {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+/* immagine grande */
+
+#main-picture img {
+  flex: 0 0 55%;
+  max-width: 55%;
+  max-height: 560px;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* testo a destra */
+
+.text-container {
+  flex: 1;
+  padding: 0.5rem 0;
+}
+
+.text-container h3 {
+  margin-top: 0;
+  margin-bottom: 0.7rem;
+  font-size: 1.25rem;
+}
+
+.text-container p {
+  margin: 0 0 0.9rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.text-container p:last-child {
+  font-size: 0.9rem;
+}
+
+/* SEZIONE PREVIOUS IMAGES */
+
+section:nth-of-type(2) h2 {
+  margin: 1rem 0 1.5rem;
+  font-size: 1.35rem;
+  color: var(--primary-dark);
+}
+
+/* SEZIONE PREVIOUS IMAGES (sotto, dentro il main) */
+
+section:nth-of-type(2) h2 {
+  margin: 0 0 1.2rem;
+  font-size: 1.35rem;
+  color: var(--primary-dark);
+}
+
+/* griglia thumbnail dentro il main */
+
+.pictures-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* 3–4 per riga */
+  gap: 1.2rem;
+}
+
+/* card */
+
+.picture-container {
+  background-color: #000;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  height: 260px;           /* più alto = meno taglio */
+}
+
+.picture-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* riempie tutto, niente bordi */
+  display: block;
+}
+
+
+.picture-container:hover img {
+  transform: scale(1.03);
+}
+
+/* === MARTIAN DATA CARD === */
+#mars-data {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.8rem 2rem;
+  margin: 2.5rem auto;
+  width: min(950px, 90%);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+  box-sizing: border-box;
+}
+
+/* titolo interno (come gli h2 della modale) */
+#mars-data h2 {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+  color: var(--primary-dark);
+}
+
+/* testo introduttivo */
+#mars-data p {
+  margin: 0.4rem 0 1.2rem;
+  line-height: 1.45;
+  color: #111827;
+}
+
+/* contenitore della chart */
+.chart-container {
+  width: 100%;
+  overflow-x: auto;        
+  padding-bottom: 0.5rem;
+}
+
+/* google chart canvas */
+#chart-div {
+  width: 100%;
+  min-height: 350px;       
+}
+
+
+/* ========= MODALE DETTAGLI IMMAGINE ========= */
+
+/* overlay a schermo intero, inizialmente nascosto */
+#picture-details-container {
+  position: fixed;
+  inset: 0; /* top/right/bottom/left: 0 */
+  background: rgba(0, 0, 0, 0.6); /* velo scuro */
+  display: none;                  
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  box-sizing: border-box;
+  z-index: 999;                   
+}
+
+
+#picture-details-container.is-open {
+  display: flex;
+}
+
+/* box bianco interno con immagine + testo */
+.picture-details {
+  position: relative;
+  background: #ffffff;
+  border-radius: 14px;
+  width: min(900px, 100%);
+  max-height: 90vh;
+  padding: 1.8rem 2rem 2rem;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+}
+
+/* immagine grande in alto */
+.picture-details img {
+  width: 100%;
+  max-height: 55vh;        
+  object-fit: contain;     
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+
+.picture-details h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.4rem;
+  color: var(--primary-dark);
+}
+
+.picture-details p {
+  margin: 0.2rem 0;
+  line-height: 1.5;
+  color: #111827;
+  font-size: 0.95rem;
+}
+
+.close-button {
+  position: absolute;
+  top: 0.9rem;
+  right: 1rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  border: none;
+  background: var(--primary-dark);
+  color: #ffffff;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2 ease;
+}
+
+.close-button:hover {
+  background: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.3);
+}
+
+.close-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  #main-picture {
+    flex-direction: column;
+  }
+
+  #main-picture img {
+    max-width: 100%;
+    width: 100%;
+    max-height: 420px;
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 1.5rem 1.2rem 2.5rem;
+  }
+
+  .astronomy-picture {
+    padding: 1.4rem;
+  }
+}

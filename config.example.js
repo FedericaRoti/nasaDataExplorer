@@ -1,0 +1,3 @@
+const CONFIG = {
+    NASA_API_KEY: `LA_TUA_CHIAVE_API`
+}
