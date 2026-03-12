@@ -25,7 +25,7 @@ Il progetto è organizzato in file statici:
 
 ---
 
-## Stack Tecnologico
+## Stack tecnologico
 
 - HTML5
 - CSS3
@@ -82,10 +82,5 @@ Questo progetto è stato realizzato per dimostrare:
 - Manipolazione DOM e componenti UI dinamici
 - Visualizzazione dati con librerie esterne (Google Charts)
 
----
 
-## Autrice
-
-Federica Rotiroti
-Junior Web Developer
 
